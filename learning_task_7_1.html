@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Learning Task 7.1 - 8 Graphical Arts</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 32px 18px;
+      font-family: Arial, sans-serif;
+      background: #f3f6fb;
+      color: #243044;
+      text-align: center;
+    }
+    h1 { color: #176b45; margin-bottom: 8px; }
+    p { margin-top: 0; color: #596579; }
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 22px;
+      max-width: 1000px;
+      margin: 28px auto;
+    }
+    .art-card {
+      background: white;
+      border-radius: 14px;
+      padding: 16px;
+      box-shadow: 0 5px 18px rgba(30, 50, 80, .08);
+    }
+    canvas {
+      display: block;
+      width: 200px;
+      height: 200px;
+      max-width: 100%;
+      margin: 0 auto 12px;
+      border: 1px solid #e5eaf0;
+      border-radius: 8px;
+      background: #fff;
+    }
+    h2 { font-size: 17px; margin: 0; }
+    footer { color: #778195; font-size: 13px; margin-top: 28px; }
+  </style>
+</head>
+<body>
+  <h1>Learning Task 7.1</h1>
+  
+  <main class="gallery">
+    <section class="art-card"><canvas id="art1" width="200" height="200"></canvas></section>
+    <section class="art-card"><canvas id="art2" width="200" height="200"></canvas></section>
+    <section class="art-card"><canvas id="art3" width="200" height="200"></canvas></section>
+    <section class="art-card"><canvas id="art4" width="200" height="200"></canvas></section>
+    <section class="art-card"><canvas id="art5" width="200" height="200"></canvas></section>
+    <section class="art-card"><canvas id="art6" width="200" height="200"></canvas></section>
+    <section class="art-card"><canvas id="art7" width="200" height="200"></canvas></section>
+    <section class="art-card"><canvas id="art8" width="200" height="200"></canvas></section>
+  </main>
+  <footer>Created using HTML5 Canvas drawing properties.</footer>
+
+<script>
+const ctx = id => document.getElementById(id).getContext("2d");
+
+function circle(c, x, y, r, color) {
+  c.beginPath(); c.arc(x, y, r, 0, Math.PI * 2); c.fillStyle = color; c.fill();
+}
+function polygon(c, points, color) {
+  c.beginPath(); c.moveTo(points[0][0], points[0][1]);
+  points.slice(1).forEach(p => c.lineTo(p[0], p[1]));
+  c.closePath(); c.fillStyle = color; c.fill();
+}
+function line(c, x1, y1, x2, y2, color, width=3) {
+  c.beginPath(); c.moveTo(x1,y1); c.lineTo(x2,y2);
+  c.strokeStyle=color; c.lineWidth=width; c.stroke();
+}
+
+// 1. Sunset scenery
+{
+  const c=ctx("art1");
+  c.fillStyle="#b8e5f4"; c.fillRect(0,0,200,200);
+  c.fillStyle="#ffb36b"; c.fillRect(0,105,200,95);
+  circle(c,100,98,38,"#ffdf72");
+  polygon(c,[[0,145],[48,82],[95,145]],"#647f91");
+  polygon(c,[[55,145],[128,67],[200,145]],"#456b78");
+  polygon(c,[[35,100],[48,82],[62,101]],"#fff4dc");
+  polygon(c,[[109,88],[128,67],[147,88]],"#fff4dc");
+  c.fillStyle="#287b75"; c.fillRect(0,155,200,45);
+  for(let i=0;i<5;i++) line(c,20+i*38,170,30+i*38,170,"#d8f0bd",2);
+}
+
+// 2. Smiling sun
+{
+  const c=ctx("art2");
+  c.fillStyle="#eaf8ff"; c.fillRect(0,0,200,200);
+  for(let a=0;a<12;a++){
+    const angle=a*Math.PI/6, x=100+Math.cos(angle)*66, y=100+Math.sin(angle)*66;
+    line(c,100+Math.cos(angle)*53,100+Math.sin(angle)*53,x,y,"#f5b83d",7);
+  }
+  circle(c,100,100,49,"#ffd65c");
+  circle(c,83,91,5,"#4d5264"); circle(c,117,91,5,"#4d5264");
+  c.beginPath(); c.arc(100,101,21,0.15*Math.PI,0.85*Math.PI);
+  c.strokeStyle="#d46b52"; c.lineWidth=4; c.stroke();
+  circle(c,70,111,7,"#f49b91"); circle(c,130,111,7,"#f49b91");
+}
+
+// 3. Colorful house
+{
+  const c=ctx("art3");
+  c.fillStyle="#dff4ed"; c.fillRect(0,0,200,200);
+  c.fillStyle="#83c98b"; c.fillRect(0,150,200,50);
+  polygon(c,[[35,91],[100,35],[165,91]],"#e97862");
+  c.fillStyle="#f6c66d"; c.fillRect(48,88,104,72);
+  c.fillStyle="#6a91b8"; c.fillRect(88,112,27,48);
+  c.fillStyle="#fff0bd"; c.fillRect(59,103,22,22); c.fillRect(121,103,22,22);
+  line(c,70,103,70,125,"#fff0bd",2); line(c,59,114,81,114,"#fff0bd",2);
+  line(c,121,114,143,114,"#fff0bd",2);
+  circle(c,109,137,2,"#fff0bd");
+}
+
+// 4. Mountain landscape
+{
+  const c=ctx("art4");
+  c.fillStyle="#c9edff"; c.fillRect(0,0,200,200);
+  circle(c,157,43,20,"#ffcf68");
+  polygon(c,[[0,150],[60,52],[125,150]],"#7896ad");
+  polygon(c,[[38,88],[60,52],[83,88]],"#f7fbff");
+  polygon(c,[[75,150],[145,35],[200,150]],"#536f8d");
+  polygon(c,[[124,70],[145,35],[164,75]],"#f7fbff");
+  c.fillStyle="#74b88b"; c.fillRect(0,145,200,55);
+  c.fillStyle="#4b9674"; c.fillRect(0,166,200,34);
+  line(c,15,177,185,177,"#d6e8a4",2);
+}
+
+// 5. Hot air balloon
+{
+  const c=ctx("art5");
+  c.fillStyle="#f1f8ff"; c.fillRect(0,0,200,200);
+  circle(c,35,40,13,"#ffffff"); circle(c,48,40,10,"#ffffff");
+  circle(c,155,63,15,"#ffffff"); circle(c,169,63,10,"#ffffff");
+  c.beginPath(); c.ellipse(100,83,43,55,0,0,Math.PI*2);
+  c.fillStyle="#f47d79"; c.fill();
+  c.save(); c.beginPath(); c.ellipse(100,83,43,55,0,0,Math.PI*2); c.clip();
+  c.fillStyle="#ffc85c"; c.fillRect(58,75,84,18);
+  c.fillStyle="#5fc5aa"; c.fillRect(58,105,84,18);
+  c.restore();
+  line(c,78,126,89,151,"#68748b",2); line(c,122,126,111,151,"#68748b",2);
+  c.fillStyle="#9a704e"; c.fillRect(84,150,32,22);
+  c.fillStyle="#c68a58"; c.fillRect(88,154,24,14);
+}
+
+// 6. Flower garden
+{
+  const c=ctx("art6");
+  c.fillStyle="#e8f7ff"; c.fillRect(0,0,200,200);
+  c.fillStyle="#9bd58c"; c.fillRect(0,145,200,55);
+  line(c,100,105,100,177,"#398c63",6);
+  line(c,100,143,76,128,"#398c63",5); line(c,100,151,125,133,"#398c63",5);
+  circle(c,76,128,9,"#58b77c"); circle(c,125,133,9,"#58b77c");
+  for(let i=0;i<8;i++){
+    const a=i*Math.PI/4; circle(c,100+Math.cos(a)*22,75+Math.sin(a)*22,13,"#f58db0");
+  }
+  circle(c,100,75,14,"#ffd45e");
+  circle(c,42,165,8,"#f6a85c"); circle(c,160,175,8,"#9c8be8");
+}
+
+// 7. Cute robot
+{
+  const c=ctx("art7");
+  c.fillStyle="#f2efff"; c.fillRect(0,0,200,200);
+  line(c,100,35,100,20,"#687b9b",5); circle(c,100,17,7,"#f2a85e");
+  c.fillStyle="#8ec9d8"; c.fillRect(52,48,96,82);
+  c.fillStyle="#52617c"; c.fillRect(62,58,76,58);
+  circle(c,84,83,7,"#9af0d2"); circle(c,116,83,7,"#9af0d2");
+  line(c,85,101,115,101,"#ffffff",4);
+  c.fillStyle="#8ec9d8"; c.fillRect(75,130,50,27);
+  line(c,75,140,48,154,"#687b9b",7); line(c,125,140,152,154,"#687b9b",7);
+  line(c,88,157,82,178,"#687b9b",8); line(c,112,157,118,178,"#687b9b",8);
+  c.fillStyle="#f2a85e"; c.fillRect(69,177,25,8); c.fillRect(106,177,25,8);
+}
+
+// 8. Space rocket
+{
+  const c=ctx("art8");
+  c.fillStyle="#202b50"; c.fillRect(0,0,200,200);
+  [[25,30],[160,28],[42,93],[172,115],[130,160],[70,55]].forEach(p=>circle(c,p[0],p[1],2,"#ffffff"));
+  c.beginPath(); c.moveTo(100,28); c.quadraticCurveTo(145,70,119,137);
+  c.lineTo(81,137); c.quadraticCurveTo(55,70,100,28);
+  c.fillStyle="#e9edf5"; c.fill();
+  polygon(c,[[81,105],[53,137],[83,132]],"#f47e68");
+  polygon(c,[[119,105],[147,137],[117,132]],"#f47e68");
+  circle(c,100,82,13,"#73c8dc"); circle(c,100,82,7,"#d9f8ff");
+  polygon(c,[[88,137],[100,176],[112,137]],"#ffbd59");
+  polygon(c,[[94,139],[100,164],[106,139]],"#f4775d");
+}
+</script>
+</body>
+</html>
